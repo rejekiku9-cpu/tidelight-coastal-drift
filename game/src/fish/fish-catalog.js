@@ -1,0 +1,13 @@
+export const FISH_CATALOG = [
+  { id: 'brass-sardine', name: 'Brass Sardine', family: 'sardine', zone: 'shallows', rarityWeight: 1.0, minWeightKg: 0.3, maxWeightKg: 0.8, valuePerKg: 15, fightStamina: 0.3, fightPull: 0.1, description: 'Small silver school fish, quick to bite' },
+  { id: 'kelp-mackerel', name: 'Kelp Mackerel', family: 'mackerel', zone: 'reef', rarityWeight: 1.0, minWeightKg: 0.6, maxWeightKg: 1.2, valuePerKg: 22, fightStamina: 0.5, fightPull: 0.3, description: 'Striped fast swimer hiding in kelp' },
+  { id: 'sunspotted-carp', name: 'Sunspotted Carp', family: 'carp', zone: 'reef', rarityWeight: 0.8, minWeightKg: 1.0, maxWeightKg: 2.0, valuePerKg: 18, fightStamina: 0.7, fightPull: 0.4, description: 'Plump bottom feeder with golden spots' },
+  { id: 'copper-snapper', name: 'Copper Snapper', family: 'snapper', zone: 'reef', rarityWeight: 0.7, minWeightKg: 1.5, maxWeightKg: 3.0, valuePerKg: 28, fightStamina: 0.8, fightPull: 0.6, description: 'Sturdy fight with a metallic flash' },
+  { id: 'ghost-eel', name: 'Ghost Eel', family: 'eel', zone: 'deep', rarityWeight: 0.6, minWeightKg: 2.0, maxWeightKg: 4.5, valuePerKg: 35, fightStamina: 1.0, fightPull: 0.8, description: 'Slippery deep water predator' },
+  { id: 'dusk-bluefin', name: 'Dusk Bluefin', family: 'bluefin', zone: 'deep', rarityWeight: 0.4, minWeightKg: 4.0, maxWeightKg: 8.0, valuePerKg: 50, fightStamina: 1.0, fightPull: 1.0, description: 'Mighty fighter, prized catch' },
+  { id: 'lantern-monkfish', name: 'Lantern Monkfish', family: 'monkfish', zone: 'deep', rarityWeight: 0.3, minWeightKg: 3.0, maxWeightKg: 5.5, valuePerKg: 45, fightStamina: 0.9, fightPull: 0.9, description: 'Deep dwelling with faint glow' },
+  { id: 'stormgill-tuna', name: 'Stormgill Tuna', family: 'tuna', zone: 'deep', rarityWeight: 0.2, minWeightKg: 5.0, maxWeightKg: 12.0, valuePerKg: 60, fightStamina: 1.0, fightPull: 1.0, description: 'Lightning fast, legendary stamina' },
+  { id: 'tidewarden-ray', name: 'Tidewarden Ray', family: 'ray', zone: 'deep', rarityWeight: 0.15, minWeightKg: 8.0, maxWeightKg: 15.0, valuePerKg: 80, fightStamina: 0.5, fightPull: 0.7, description: 'Rare boss fish with massive wings' },
+  { id: 'pearl-flounder', name: 'Pearl Flounder', family: 'flounder', zone: 'shallows', rarityWeight: 0.5, minWeightKg: 0.8, maxWeightKg: 1.5, valuePerKg: 25, fightStamina: 0.4, fightPull: 0.2, description: 'Camouflaged bottom dweller' },
+  { id: 'reef-wrasse', name: 'Reef Wrasse', family: 'wrasse', zone: 'shallows', rarityWeight: 0.7, minWeightKg: 0.5, maxWeightKg: 1.0, valuePerKg: 20, fightStamina: 0.3, fightPull: 0.2, description: 'Colorful reef inhabitant' }
+];

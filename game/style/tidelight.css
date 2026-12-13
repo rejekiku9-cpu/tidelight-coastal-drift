@@ -1,0 +1,14 @@
+body {
+  margin: 0;
+  background-color: #10131f;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  height: 100vh;
+}
+
+#tidelight-canvas {
+  display: block;
+  background-color: #10131f;
+}
