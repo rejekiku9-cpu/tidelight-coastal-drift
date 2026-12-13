@@ -22,7 +22,9 @@ export function createScreenManager() {
   let screenData = {};
   let run = null;
   let shopStock = [];
-  let gameTime = 0;
+  let elapsedMs = 0;
+
+  const DAY_END_MS = 95000;
 
   function setupDay(day) {
     run.day = day;
@@ -81,6 +83,7 @@ export function createScreenManager() {
     }
   }
 
+  // Creates a coin pop visual effect for catching fish
   function spawnCoinPop(list, x, y, text) {
     list.push({
       x: x,
@@ -123,7 +126,7 @@ export function createScreenManager() {
     run.clock.currentMs += dtMs;
     const totalMs = run.clock.currentMs;
 
-    if (totalMs >= 95000) {
+    if (totalMs >= DAY_END_MS) {
       run.clock.phase = 'night';
       const summary = endDaySummary(run.day, run.ledger);
       currentScreen = 'dayend';
@@ -157,8 +160,8 @@ export function createScreenManager() {
     }
 
     if (!mouseDown && run.casting && run.castPower > 0) {
-      const rodTip = rodTipPosition(run, gameTime);
-      // aim with the mouse when it has moved over the canvas, else a natural up-right cast
+      const rodTip = rodTipPosition(run, elapsedMs);
+      // Determine aim direction: use mouse movement when available, otherwise default up-right cast direction
       let aimX = 0.93, aimY = -0.36;
       if (mouse.moved) {
         const aimDir = Math.atan2(
@@ -247,19 +250,19 @@ export function createScreenManager() {
         run.fight = null;
         run.fish = run.fish.filter(f => f.id !== fish.id);
       } else if (outcome === 'snapped') {
-        run.lastMessage = 'Line snapped!'; run.lastMessageUntil = gameTime + 1600;
+        run.lastMessage = 'Line snapped!'; run.lastMessageUntil = elapsedMs + 1600;
         run.lure = null;
         run.fight = null;
         run.biteCycle = null;
       } else if (outcome === 'escaped') {
-        run.lastMessage = 'It got away...'; run.lastMessageUntil = gameTime + 1600;
+        run.lastMessage = 'It got away...'; run.lastMessageUntil = elapsedMs + 1600;
         run.lure = null;
         run.fight = null;
         run.biteCycle = null;
       }
     }
 
-    if (run.lastMessage && gameTime > run.lastMessageUntil) run.lastMessage = null;
+    if (run.lastMessage && elapsedMs > run.lastMessageUntil) run.lastMessage = null;
     if (run.splashList) {
       updateSplashes(run.splashList, dtMs);
     }
@@ -279,7 +282,7 @@ export function createScreenManager() {
     getShopStock: () => shopStock,
 
     update: (dtMs, events, ctx) => {
-      gameTime += dtMs;
+      elapsedMs += dtMs;
       if (!run) return;
 
       if (currentScreen === 'title') {
@@ -299,9 +302,9 @@ export function createScreenManager() {
 
     paint: (ctx) => {
       if (currentScreen === 'title') {
-        paintTitle(ctx, gameTime);
+        paintTitle(ctx, elapsedMs);
       } else if (currentScreen === 'sea') {
-        paintSea(ctx, run, gameTime);
+        paintSea(ctx, run, elapsedMs);
         const splashList = run.splashList || [];
         updateSplashes(splashList, 16.67);
         const coinPopList = run.coinPopList || [];
@@ -323,11 +326,11 @@ export function createScreenManager() {
           ctx.fillText(run.lastMessage, 640, 300);
         }
       } else if (currentScreen === 'ledger') {
-        paintLedger(ctx, run, gameTime);
+        paintLedger(ctx, run, elapsedMs);
       } else if (currentScreen === 'shop') {
-        paintShop(ctx, run, shopStock, gameTime);
+        paintShop(ctx, run, shopStock, elapsedMs);
       } else if (currentScreen === 'dayend') {
-        paintDayEnd(ctx, run, screenData, gameTime);
+        paintDayEnd(ctx, run, screenData, elapsedMs);
       }
     },
 
